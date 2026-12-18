@@ -33,7 +33,9 @@ nav small{display:block;font-size:13px;line-height:1}
 </style>
 <header><div class="wrap">
   <h1>Declaração de saúde</h1>
-  <p>Formulário da Unimed-BH para a Vanessa e a Luísa. Marque <b>SIM</b> só se souber que tem ou teve a condição, e diga qual. No final, envie o resumo pelo WhatsApp. Nada fica gravado nesta página.</p>
+  <p>Formulário de Declaração de Saúde – Unimed-BH: Vanessa e Luísa.</p>
+  <p><b>Preencha a informação do campo 1, e em seguida marque com um “X” as demais opções. Escolha “SIM” caso esteja ciente de que é portador de tal condição e especifique. Caso contrário, assinale “NÃO”.</b></p>
+  <p>No final, envie o resumo pelo WhatsApp. Nada fica gravado nesta página.</p>
 </div></header>
 <nav><div class="wrap" role="tablist" id="tabs">
   <button role="tab" data-t="vanessa" aria-selected="true">Vanessa <small id="cv">0 de 31</small></button>
@@ -131,8 +133,8 @@ P.forEach((p,pi)=>{
   $('p-'+p.id).innerHTML=
    `<h2>${p.titulo}</h2><p class="sub">${p.sub}</p>
     <div class="med">
-      <label class="f" for="${p.k}peso">Informe seu peso atual – kg (quilos)<span>Ex.: 62 ou 62,5</span><input id="${p.k}peso" inputmode="decimal" autocomplete="off"></label>
-      <label class="f" for="${p.k}alt">Informe sua altura – m (metros)<span>Ex.: 1,65</span><input id="${p.k}alt" inputmode="decimal" autocomplete="off"></label>
+      <label class="f" for="${p.k}peso"><b>1.</b> Informe seu peso atual – kg (quilos)<input id="${p.k}peso" inputmode="decimal" autocomplete="off"></label>
+      <label class="f" for="${p.k}alt">Informe sua altura – m (metros)<span>Exemplos: altura acima de 1 metro: 1,65 · altura abaixo de 1 metro: 0,55</span><input id="${p.k}alt" inputmode="decimal" autocomplete="off"></label>
     </div>
     <ol class="q">${Q.map(([n,t])=>`
       <li id="${p.k}li${n}">
@@ -141,7 +143,7 @@ P.forEach((p,pi)=>{
           <label class="n"><input type="radio" name="${p.k}q${n}" id="${p.k}q${n}n" value="NÃO"><span>NÃO</span></label>
           <label class="s"><input type="radio" name="${p.k}q${n}" id="${p.k}q${n}s" value="SIM"><span>SIM</span></label>
         </div>
-        <div class="det" id="${p.k}dw${n}" hidden><label class="f" for="${p.k}d${n}">Qual? <span>Doença, cirurgia, ano etc.</span><input type="text" id="${p.k}d${n}" autocomplete="off"></label></div>
+        <div class="det" id="${p.k}dw${n}" hidden><label class="f" for="${p.k}d${n}">QUAL?<input type="text" id="${p.k}d${n}" autocomplete="off"></label></div>
       </li>`).join('')}
     </ol>
     <label class="f" for="${p.k}obs" style="margin-top:18px">Comentários adicionais (opcional)<textarea id="${p.k}obs"></textarea></label>
