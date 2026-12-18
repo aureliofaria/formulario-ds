@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declaração de saúde</title>
+<meta name="claude:search" content="Questionário de declaração de saúde para plano de saúde, com perguntas de SIM ou NÃO para duas pessoas, peso e altura. Ao final gera um resumo das respostas para copiar ou enviar pelo WhatsApp. Nada é gravado no servidor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ececea);--mute:light-dark(#5b5b58,#a9a9a4);--plane:light-dark(#ececea,#2a2a28);--line:light-dark(#d8d8d4,#3a3a37);--acc:#ffe600;--accInk:#141414;--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:500;line-height:1.08;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--plane);padding:28px 0 22px}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{color:var(--mute);margin:10px 0 0;max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+nav button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:999px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav small{display:block;font-size:13px;line-height:1}
+</style>
+<header><div class="wrap">
+  <h1>Declaração de saúde</h1>
+  <p>Formulário da Unimed-BH para a Vanessa e a Luísa. Marque <b>SIM</b> só se souber que tem ou teve a condição, e diga qual. No final, envie o resumo pelo WhatsApp. Nada fica gravado nesta página.</p>
+</div></header>
+<nav><div class="wrap" role="tablist" id="tabs">
+  <button role="tab" data-t="vanessa" aria-selected="true">Vanessa <small id="cv">0 de 30</small></button>
+  <button role="tab" data-t="luisa" aria-selected="false">Luísa <small id="cl">0 de 30</small></button>
+  <button role="tab" data-t="enviar" aria-selected="false">Revisar e enviar</button>
+</div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.pane[hidden]{display:none}
+.pane h2{font-size:28px;margin-bottom:4px}
+.pane .sub{color:var(--mute);margin:0 0 18px}
+.med{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--plane);padding:16px;border-radius:12px;margin-bottom:18px}
+label.f{display:block;font-weight:600;font-size:15px}
+label.f span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[inputmode],textarea{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+textarea{min-height:80px;resize:vertical}
+ol.q{list-style:none;margin:0;padding:0}
+ol.q li{border-top:1px solid var(--line);padding:14px 0}
+ol.q li.miss{background:light-dark(#fff4f3,#3a201e)}
+.qt{margin:0 0 10px}
+.qt b{display:inline-block;min-width:2.2em}
+.yn{display:flex;gap:8px}
+.yn label{flex:1;max-width:160px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;user-select:none}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px}
+.yn label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yn label.s:has(input:checked){background:var(--acc);color:var(--accInk);border-color:var(--accInk)}
+.det{margin-top:10px}
+.det[hidden]{display:none}
+.next{display:flex;justify-content:flex-end;margin-top:18px}
+.btn{min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.btn.wa{background:var(--acc);color:var(--accInk);border-color:var(--accInk)}
+.err{color:var(--err);font-weight:600}
+pre{white-space:pre-wrap;background:var(--plane);padding:16px;border-radius:12px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{color:var(--mute);font-size:14px}
+</style>
+<main><div class="wrap">
+  <section class="pane" id="p-vanessa"></section>
+  <section class="pane" id="p-luisa" hidden></section>
+  <section class="pane" id="p-enviar" hidden>
+    <h2>Revisar e enviar</h2>
+    <p class="sub">Confira o resumo. Depois toque em “Enviar pelo WhatsApp” e escolha o contato do Aurélio, ou copie e cole na conversa.</p>
+    <p id="faltam" class="err" hidden></p>
+    <pre id="resumo"></pre>
+    <div class="acts">
+      <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="btn alt" id="copiar" type="button">Copiar resumo</button>
+    </div>
+    <p class="note" id="copiado" aria-live="polite"></p>
+  </section>
+</div></main>
+
+<script>
+{
+const Q=[
+[2,'Está ou esteve internada? Qual motivo?'],
+[3,'Já foi operada? Qual motivo?'],
+[4,'Tem algum tratamento clínico ou cirúrgico programado ou indicado para os próximos meses?'],
+[5,'Possui doenças do sangue, imunológicas, do colágeno ou autoimunes (anemias, púrpuras, talassemias, HIV, AIDS e suas complicações, lúpus eritematoso, esclerose múltipla, artrite reumatoide etc.)?'],
+[6,'Possui doenças ortopédicas ou articulares (osteoporose, artrite, artrose, doença da coluna como hérnia de disco, lesões nos tendões e/ou ligamentos, sequela de fraturas etc.)?'],
+[7,'Possui doenças do aparelho urinário (pedra nos rins, infecções urinárias, insuficiência renal etc.)?'],
+[8,'É portadora de algum distúrbio do sono, como apneia do sono; ronco, em caso de menor de idade; ou outro?'],
+[9,'Possui alguma doença dos olhos (miopia, hipermetropia, astigmatismo, presbiopia, catarata, estrabismo, glaucoma, lesão de córnea, ceratocone, pterígio, retinopatia, necessidade de transplante de córnea etc.)?'],
+[10,'Possui doenças do metabolismo e endócrinas (diabetes, tireoide, paratireoide, hipófise ou suprarrenal)? Se diabetes, especificar o tipo.'],
+[11,'É ou foi obesa?'],
+[12,'Faz ou já fez tratamento para obesidade? Se sim, especificar o período.'],
+[13,'Possui doenças dos ouvidos, nariz, garganta (amigdalites, desvio de septo nasal, hipertrofia de adenoide ou amígdalas, diminuição da audição, otite crônica, rinite, sinusite etc.)?'],
+[14,'Possui doenças do aparelho respiratório (doença pulmonar obstrutiva crônica, enfisema, alergia respiratória, asma, bronquite, pneumonia de repetição, tuberculose pulmonar etc.)?'],
+[15,'Possui doença do aparelho digestivo (cirrose hepática, hepatite, calculose de vesícula, pancreatite, enterite, colite, gastrite, úlcera, hemorroida, esofagite, diverticulose, hérnia umbilical e/ou inguinal e/ou incisional etc.)?'],
+[16,'Possui doenças do aparelho cardiovascular (pressão alta, infarto, angina, doença das artérias – carótida, aorta, femoral –, insuficiência cardíaca, insuficiência vascular etc.)?'],
+[17,'Possui alguma doença das veias, como varizes, microvarizes, trombose, úlcera de perna ou outra?'],
+[18,'Possui doenças neurológicas ou cérebro-vasculares (derrame cerebral, epilepsia, Parkinson, paralisia cerebral, Alzheimer, sequela de AVC, tumores, meningite, convulsão, desmaio, dormência, enxaqueca etc.)?'],
+[19,'Possui doenças infecciosas e parasitárias (tuberculose, esquistossomose, hepatite, chagas, dengue, meningite etc.)?'],
+[21,'Possui doenças ginecológicas e das mamas (endometriose, cisto de ovário, mioma, nódulo nas mamas etc.)?'],
+[22,'Está grávida ou suspeita de gravidez?'],
+[23,'Realiza acompanhamento relacionado à identidade sexual (incongruência de gênero; transexualidade)?'],
+[24,'Está ou já esteve fazendo tratamento de câncer (neoplasia maligna)? Se sim, especificar o ano do diagnóstico.'],
+[25,'Possui doenças mentais ou do comportamento (depressão, neuroses, esquizofrenia etc.)?'],
+[26,'Possui alguma deficiência física, como malformação congênita ou anomalias cromossômicas?'],
+[27,'Realizou ou realiza diálise ou hemodiálise?'],
+[28,'É portadora de algum transtorno da neurodivergência e/ou transtorno global do desenvolvimento, tais como TDAH, Transtorno do Espectro Autista (TEA), Transtorno Afetivo Bipolar, Síndrome de Asperger?'],
+[29,'Tem algum órgão transplantado ou com necessidade de transplante?'],
+[30,'Possui alguma doença não mencionada acima?']
+];
+const P=[{k:'v',id:'vanessa',nome:'VANESSA',titulo:'Vanessa',sub:'Respostas sobre a própria Vanessa.'},
+         {k:'l',id:'luisa',nome:'LUÍSA',titulo:'Luísa',sub:'Respostas sobre a Luísa (preenchidas pela responsável).'}];
+const $=i=>document.getElementById(i);
+const total=Q.length+2;
+
+P.forEach((p,pi)=>{
+  $('p-'+p.id).innerHTML=
+   `<h2>${p.titulo}</h2><p class="sub">${p.sub}</p>
+    <div class="med">
+      <label class="f" for="${p.k}peso">Peso atual (kg)<span>Ex.: 62 ou 62,5</span><input id="${p.k}peso" inputmode="decimal" autocomplete="off"></label>
+      <label class="f" for="${p.k}alt">Altura (m)<span>Ex.: 1,65</span><input id="${p.k}alt" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <ol class="q">${Q.map(([n,t])=>`
+      <li id="${p.k}li${n}">
+        <p class="qt"><b>${n}.</b>${t}</p>
+        <div class="yn" role="radiogroup" aria-label="Pergunta ${n}">
+          <label class="n"><input type="radio" name="${p.k}q${n}" id="${p.k}q${n}n" value="NÃO"><span>NÃO</span></label>
+          <label class="s"><input type="radio" name="${p.k}q${n}" id="${p.k}q${n}s" value="SIM"><span>SIM</span></label>
+        </div>
+        <div class="det" id="${p.k}dw${n}" hidden><label class="f" for="${p.k}d${n}">Qual? <span>Doença, cirurgia, ano etc.</span><input type="text" id="${p.k}d${n}" autocomplete="off"></label></div>
+      </li>`).join('')}
+    </ol>
+    <label class="f" for="${p.k}obs" style="margin-top:18px">Comentários adicionais (opcional)<textarea id="${p.k}obs"></textarea></label>
+    <div class="next"><button class="btn" type="button" data-go="${pi?'enviar':'luisa'}">${pi?'Revisar e enviar':'Próximo: Luísa'}</button></div>`;
+});
+
+function val(p){
+  const r={peso:$(p.k+'peso').value.trim(),alt:$(p.k+'alt').value.trim(),obs:$(p.k+'obs').value.trim(),q:{},falta:[]};
+  if(!r.peso)r.falta.push('peso');if(!r.alt)r.falta.push('altura');
+  Q.forEach(([n])=>{
+    const s=$(p.k+'q'+n+'s').checked,no=$(p.k+'q'+n+'n').checked;
+    const d=$(p.k+'d'+n).value.trim();
+    r.q[n]=s?'SIM':no?'NÃO':'';
+    if(!s&&!no)r.falta.push(String(n));
+    else if(s&&!d)r.falta.push(n+' (detalhe)');
+    r.q[n+'d']=d;
+  });
+  return r;
+}
+function count(p){
+  const r=val(p);let c=(r.peso?1:0)+(r.alt?1:0);
+  Q.forEach(([n])=>{if(r.q[n])c++});
+  $(p.k==='v'?'cv':'cl').textContent=c+' de '+total;
+}
+function resumo(){
+  const linhas=['DECLARAÇÃO DE SAÚDE – UNIMED-BH',''];const falt=[];
+  P.forEach(p=>{
+    const r=val(p);
+    linhas.push('*'+p.nome+'*','Peso: '+(r.peso||'—')+' kg | Altura: '+(r.alt||'—')+' m');
+    const sims=Q.filter(([n])=>r.q[n]==='SIM').map(([n])=>'SIM '+n+' – '+(r.q[n+'d']||'(sem detalhe)'));
+    const nao=Q.filter(([n])=>r.q[n]==='NÃO').map(([n])=>n);
+    linhas.push(...(sims.length?sims:['Nenhum SIM']));
+    linhas.push('NÃO: '+(nao.length?nao.join(', '):'—'));
+    if(r.obs)linhas.push('Comentários: '+r.obs);
+    linhas.push('');
+    if(r.falta.length)falt.push(p.titulo+': '+r.falta.join(', '));
+  });
+  return{txt:linhas.join('\n').trim(),falt};
+}
+function marcarFaltas(){
+  P.forEach(p=>{const r=val(p);Q.forEach(([n])=>{
+    const miss=r.falta.includes(String(n))||r.falta.includes(n+' (detalhe)');
+    $(p.k+'li'+n).classList.toggle('miss',miss);
+  })});
+}
+function show(t){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ['vanessa','luisa','enviar'].forEach(x=>$('p-'+x).hidden=x!==t);
+  if(t==='enviar'){
+    const {txt,falt}=resumo();
+    $('resumo').textContent=txt;
+    $('faltam').hidden=!falt.length;
+    $('faltam').textContent=falt.length?'Ainda falta responder — '+falt.join(' · '):'';
+    marcarFaltas();
+    $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  }
+  scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t],[data-go]');if(b)show(b.dataset.t||b.dataset.go);
+});
+document.addEventListener('change',e=>{
+  const m=e.target.id.match(/^([vl])q(\d+)[ns]$/);
+  if(m){const s=$(m[1]+'q'+m[2]+'s').checked;$(m[1]+'dw'+m[2]).hidden=!s;if(s&&e.isTrusted)$(m[1]+'d'+m[2]).focus();$(m[1]+'li'+m[2]).classList.remove('miss');}
+  P.forEach(count);
+});
+document.addEventListener('input',()=>P.forEach(count));
+$('copiar').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('resumo').textContent);$('copiado').textContent='Resumo copiado. Cole na conversa com o Aurélio.';}
+  catch(err){$('copiado').textContent='Não foi possível copiar. Selecione o texto do resumo e copie manualmente.';}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
