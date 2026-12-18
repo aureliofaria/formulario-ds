@@ -36,8 +36,8 @@ nav small{display:block;font-size:13px;line-height:1}
   <p>Formulário da Unimed-BH para a Vanessa e a Luísa. Marque <b>SIM</b> só se souber que tem ou teve a condição, e diga qual. No final, envie o resumo pelo WhatsApp. Nada fica gravado nesta página.</p>
 </div></header>
 <nav><div class="wrap" role="tablist" id="tabs">
-  <button role="tab" data-t="vanessa" aria-selected="true">Vanessa <small id="cv">0 de 30</small></button>
-  <button role="tab" data-t="luisa" aria-selected="false">Luísa <small id="cl">0 de 30</small></button>
+  <button role="tab" data-t="vanessa" aria-selected="true">Vanessa <small id="cv">0 de 31</small></button>
+  <button role="tab" data-t="luisa" aria-selected="false">Luísa <small id="cl">0 de 31</small></button>
   <button role="tab" data-t="enviar" aria-selected="false">Revisar e enviar</button>
 </div></nav>
 
@@ -92,34 +92,35 @@ pre{white-space:pre-wrap;background:var(--plane);padding:16px;border-radius:12px
 <script>
 {
 const Q=[
-[2,'Está ou esteve internada? Qual motivo?'],
-[3,'Já foi operada? Qual motivo?'],
-[4,'Tem algum tratamento clínico ou cirúrgico programado ou indicado para os próximos meses?'],
-[5,'Possui doenças do sangue, imunológicas, do colágeno ou autoimunes (anemias, púrpuras, talassemias, HIV, AIDS e suas complicações, lúpus eritematoso, esclerose múltipla, artrite reumatoide etc.)?'],
-[6,'Possui doenças ortopédicas ou articulares (osteoporose, artrite, artrose, doença da coluna como hérnia de disco, lesões nos tendões e/ou ligamentos, sequela de fraturas etc.)?'],
-[7,'Possui doenças do aparelho urinário (pedra nos rins, infecções urinárias, insuficiência renal etc.)?'],
-[8,'É portadora de algum distúrbio do sono, como apneia do sono; ronco, em caso de menor de idade; ou outro?'],
-[9,'Possui alguma doença dos olhos (miopia, hipermetropia, astigmatismo, presbiopia, catarata, estrabismo, glaucoma, lesão de córnea, ceratocone, pterígio, retinopatia, necessidade de transplante de córnea etc.)?'],
-[10,'Possui doenças do metabolismo e endócrinas (diabetes, tireoide, paratireoide, hipófise ou suprarrenal)? Se diabetes, especificar o tipo.'],
-[11,'É ou foi obesa?'],
-[12,'Faz ou já fez tratamento para obesidade? Se sim, especificar o período.'],
-[13,'Possui doenças dos ouvidos, nariz, garganta (amigdalites, desvio de septo nasal, hipertrofia de adenoide ou amígdalas, diminuição da audição, otite crônica, rinite, sinusite etc.)?'],
-[14,'Possui doenças do aparelho respiratório (doença pulmonar obstrutiva crônica, enfisema, alergia respiratória, asma, bronquite, pneumonia de repetição, tuberculose pulmonar etc.)?'],
-[15,'Possui doença do aparelho digestivo (cirrose hepática, hepatite, calculose de vesícula, pancreatite, enterite, colite, gastrite, úlcera, hemorroida, esofagite, diverticulose, hérnia umbilical e/ou inguinal e/ou incisional etc.)?'],
-[16,'Possui doenças do aparelho cardiovascular (pressão alta, infarto, angina, doença das artérias – carótida, aorta, femoral –, insuficiência cardíaca, insuficiência vascular etc.)?'],
-[17,'Possui alguma doença das veias, como varizes, microvarizes, trombose, úlcera de perna ou outra?'],
-[18,'Possui doenças neurológicas ou cérebro-vasculares (derrame cerebral, epilepsia, Parkinson, paralisia cerebral, Alzheimer, sequela de AVC, tumores, meningite, convulsão, desmaio, dormência, enxaqueca etc.)?'],
-[19,'Possui doenças infecciosas e parasitárias (tuberculose, esquistossomose, hepatite, chagas, dengue, meningite etc.)?'],
-[21,'Possui doenças ginecológicas e das mamas (endometriose, cisto de ovário, mioma, nódulo nas mamas etc.)?'],
-[22,'Está grávida ou suspeita de gravidez?'],
-[23,'Realiza acompanhamento relacionado à identidade sexual (incongruência de gênero; transexualidade)?'],
-[24,'Está ou já esteve fazendo tratamento de câncer (neoplasia maligna)? Se sim, especificar o ano do diagnóstico.'],
-[25,'Possui doenças mentais ou do comportamento (depressão, neuroses, esquizofrenia etc.)?'],
-[26,'Possui alguma deficiência física, como malformação congênita ou anomalias cromossômicas?'],
-[27,'Realizou ou realiza diálise ou hemodiálise?'],
-[28,'É portadora de algum transtorno da neurodivergência e/ou transtorno global do desenvolvimento, tais como TDAH, Transtorno do Espectro Autista (TEA), Transtorno Afetivo Bipolar, Síndrome de Asperger?'],
-[29,'Tem algum órgão transplantado ou com necessidade de transplante?'],
-[30,'Possui alguma doença não mencionada acima?']
+[2,"Está ou esteve internado? Qual motivo?"],
+[3,"Já foi operado? Qual motivo?"],
+[4,"Tem algum tratamento clínico ou cirúrgico programado ou indicado para os próximos meses?"],
+[5,"Possui doenças do sangue imunológicas e do colágeno e autoimunes (anemias, púrpuras, talassemias, HIV, AIDS e suas complicações, lúpus eritematoso, esclerose múltipla, artrite reumatoide e etc.)?"],
+[6,"Possui doenças ortopédicas ou articulares (osteoporose, artrite, artrose, doença da coluna como hérnia de disco, lesões nos tendões e/ou ligamentos, sequela de fraturas e etc.)?"],
+[7,"Possui doenças do aparelho urinário (pedra nos rins, infecções urinárias, insuficiência renal e etc.)?"],
+[8,"É portador(a) de algum distúrbio do sono, como apneia do sono; ronco, em caso de menor de idade; ou outro?"],
+[9,"Possui alguma doença dos olhos (miopia, hipermetropia, astigmatismo, presbiopia, catarata, estrabismo, glaucoma, lesão de córnea, ceratocone, pterígio, retinopatia, tem necessidade de transplante de córnea e etc.)?"],
+[10,"Possui doenças do metabolismo e endócrinas (diabetes, tireóide, paratireoide, hipófise ou suprarrenal)? Se diabetes, especificar o tipo."],
+[11,"É ou foi obeso?"],
+[12,"Faz ou já fez tratamento para Obesidade? Se sim, especificar o período."],
+[13,"Possui doenças dos ouvidos, nariz, garganta (amigdalites, desvio de septo nasal, hipertrofia de adenoide ou amígdalas, diminuição da audição, otite crônica, rinite, sinusite e etc.)?"],
+[14,"Possui doenças do aparelho respiratório (doença pulmonar obstrutiva crônica, enfisema, alergia respiratória, asma, bronquite, pneumonia de repetição, tuberculose pulmonar e etc.)?"],
+[15,"Possui doença do aparelho digestivo (cirrose hepática, hepatite, calculose de vesícula, pancreatite, enterite, colite, gastrite, úlcera, hemorroida, esofagite, diverticulose, hérnia umbilical e/ou inguinal e/ou incisional e etc.)?"],
+[16,"Possui doenças do aparelho cardiovascular (pressão alta, infarto, angina, doença das artérias (carótida, aorta, femoral), insuficiência cardíaca, insuficiência vascular e etc.)?"],
+[17,"Possui alguma doença das veias, como varizes, microvarizes, trombose, úlcera de perna ou outra?"],
+[18,"Possui doenças neurológicas ou cérebro-vasculares (derrame cerebral, epilepsia, Parkinson, paralisia cerebral, Alzheimer, sequela de AVC, tumores, meningite, convulsão, desmaio, dormência, enxaqueca e etc.)?"],
+[19,"Possui doenças infecciosas e parasitárias (tuberculose, esquistossomose, hepatite, chagas, dengue, meningite e etc.)?"],
+[20,"Se do sexo masculino, possui doença da próstata e/ou dos órgãos genitais masculinos (fimose, prostatismo e etc.)?"],
+[21,"Se do sexo feminino, possui doenças ginecológicas e das mamas (endometriose, cisto de ovário, mioma, nódulo nas mamas e etc.)?"],
+[22,"Se do sexo feminino, está grávida ou suspeita de gravidez?"],
+[23,"Realiza acompanhamento relacionado à identidade sexual (incongruência de gênero; transexualidade)?"],
+[24,"Está ou já esteve fazendo tratamento de câncer (neoplasia maligna)? Se sim, especificar ano do diagnóstico."],
+[25,"Possui doenças mentais ou do comportamento (depressão, neuroses, esquizofrenia e etc.)?"],
+[26,"Possui alguma deficiência física, como malformação congênita ou anomalias cromossômicas?"],
+[27,"Realizou ou realiza diálise ou hemodiálise?"],
+[28,"É portador de algum transtorno da neurodivergência e/ou transtorno global do desenvolvimento, tais como Transtorno de Déficit de Atenção e Hiperatividade (TDAH), Transtorno do Espectro Autista (TEA), Transtorno Afetivo Bipolar, Síndrome de Asperger?"],
+[29,"Tem algum órgão transplantado ou com necessidade de transplante?"],
+[30,"Possui alguma doença não mencionada acima?"]
 ];
 const P=[{k:'v',id:'vanessa',nome:'VANESSA',titulo:'Vanessa',sub:'Respostas sobre a própria Vanessa.'},
          {k:'l',id:'luisa',nome:'LUÍSA',titulo:'Luísa',sub:'Respostas sobre a Luísa (preenchidas pela responsável).'}];
@@ -130,8 +131,8 @@ P.forEach((p,pi)=>{
   $('p-'+p.id).innerHTML=
    `<h2>${p.titulo}</h2><p class="sub">${p.sub}</p>
     <div class="med">
-      <label class="f" for="${p.k}peso">Peso atual (kg)<span>Ex.: 62 ou 62,5</span><input id="${p.k}peso" inputmode="decimal" autocomplete="off"></label>
-      <label class="f" for="${p.k}alt">Altura (m)<span>Ex.: 1,65</span><input id="${p.k}alt" inputmode="decimal" autocomplete="off"></label>
+      <label class="f" for="${p.k}peso">Informe seu peso atual – kg (quilos)<span>Ex.: 62 ou 62,5</span><input id="${p.k}peso" inputmode="decimal" autocomplete="off"></label>
+      <label class="f" for="${p.k}alt">Informe sua altura – m (metros)<span>Ex.: 1,65</span><input id="${p.k}alt" inputmode="decimal" autocomplete="off"></label>
     </div>
     <ol class="q">${Q.map(([n,t])=>`
       <li id="${p.k}li${n}">
